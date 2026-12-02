@@ -24,6 +24,7 @@
       background: var(--bg);
       color: var(--text);
       padding-bottom: 40px;
+      touch-action: manipulation;
     }
 
     /* 頂部導覽與分頁 */
@@ -140,12 +141,12 @@
       display: flex;
     }
     .qty-btn {
-      width: 34px;
-      height: 34px;
+      width: 38px;
+      height: 38px;
       border: 1px solid var(--primary);
       background: #fff;
       color: var(--primary);
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
@@ -153,6 +154,9 @@
       align-items: center;
       justify-content: center;
       padding: 0;
+      touch-action: manipulation;
+      user-select: none;
+      -webkit-user-select: none;
     }
     .qty-val {
       min-width: 24px;
@@ -213,7 +217,7 @@
     }
     #sigCanvas {
       width: 100%;
-      height: 170px;
+      height: 260px;
       display: block;
       cursor: crosshair;
     }
@@ -419,7 +423,7 @@
           </div>
         </div>
         <div class="sig-wrapper">
-          <canvas id="sigCanvas" width="420" height="170"></canvas>
+          <canvas id="sigCanvas" width="420" height="260"></canvas>
           <div id="sigProxyBadge" class="proxy-badge">代</div>
         </div>
       </div>
@@ -471,7 +475,7 @@
 
 <script>
   // ===== 請將下方網址替換成你的 GAS 網頁應用程式網址 =====
-  const GAS_URL = 'https://script.google.com/macros/s/AKfycbwInS7gcBSjj44VAnmizWgPWsOFQHHcG5Cn8wldZg2oFxHEILDSWsGPB3rFfs1meW75/exec';
+  const GAS_URL = '請貼上你的_GAS_部署網址';
 
   let equipmentData = [];
   let isProxy = false;
@@ -767,9 +771,6 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;');
   }
-</script>
-</body>
-</html>
 </script>
 </body>
 </html>
