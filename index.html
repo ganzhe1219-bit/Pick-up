@@ -288,16 +288,18 @@
     }
     .report-title {
       text-align: center;
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
-      margin: 0 0 6px;
+      line-height: 1.45;
+      margin: 0 0 8px;
       letter-spacing: 0.5px;
     }
     .report-period {
       text-align: center;
-      font-size: 13px;
+      font-size: 16px;
+      font-weight: 600;
       margin: 0 0 14px;
-      color: #374151;
+      color: #111827;
     }
     .report-table {
       width: 100%;
@@ -316,9 +318,14 @@
       text-align: center;
       font-weight: 700;
     }
-    .col-date { width: 16%; text-align: center; }
+    .col-date {
+      width: 18%;
+      text-align: center;
+      white-space: nowrap;
+      word-break: normal !important;
+    }
     .col-name { width: 14%; text-align: center; }
-    .col-items { width: 44%; white-space: pre-line; line-height: 1.5; }
+    .col-items { width: 42%; white-space: pre-line; line-height: 1.5; }
     .col-sig { width: 26%; text-align: center; position: relative; height: 56px; padding: 4px !important; }
 
     .sig-thumb {
@@ -371,8 +378,8 @@
         border-radius: 0;
         overflow: visible;
       }
-      .report-title { font-size: 18pt; margin-bottom: 4pt; }
-      .report-period { font-size: 11pt; margin-bottom: 10pt; color: #000; }
+      .report-title { font-size: 18pt; line-height: 1.4; margin-bottom: 6pt; }
+      .report-period { font-size: 13.5pt; font-weight: 600; margin-bottom: 12pt; color: #000; }
       .report-table { font-size: 10.5pt; }
       .report-table th { background: #eaeaea !important; }
       .report-table thead { display: table-header-group; }
@@ -452,7 +459,10 @@
       </div>
 
       <div id="reportPaper" class="report-paper">
-        <h2 class="report-title">新北市政府環境保護局五股區清潔隊 安全裝備領用清冊</h2>
+        <h2 class="report-title">
+          新北市政府環境保護局五股區清潔隊<br>
+          職安衛消耗品領用清冊
+        </h2>
         <p id="reportPeriodText" class="report-period">請選擇日期區間並點選「查詢報表」</p>
         <table class="report-table">
           <thead>
