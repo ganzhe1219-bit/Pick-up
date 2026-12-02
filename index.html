@@ -95,6 +95,9 @@
       background: #fff;
       color: var(--text);
     }
+    .field-gap {
+      margin-bottom: 14px;
+    }
 
     /* 裝備複選清單 */
     .item-list {
@@ -414,10 +417,18 @@
       </div>
 
       <div class="card">
-        <label class="form-label" for="staffSelect">領用隊員姓名</label>
-        <select id="staffSelect">
-          <option value="">載入名單中...</option>
-        </select>
+        <div class="field-gap">
+          <label class="form-label" for="teamSelect">班別（篩選用）</label>
+          <select id="teamSelect" onchange="filterStaff()">
+            <option value="">載入班別中...</option>
+          </select>
+        </div>
+        <div>
+          <label class="form-label" for="staffSelect">領用隊員姓名</label>
+          <select id="staffSelect">
+            <option value="">載入名單中...</option>
+          </select>
+        </div>
       </div>
 
       <div class="card">
@@ -495,6 +506,7 @@
   // ===== 請將下方網址替換成你的 GAS 網頁應用程式網址 =====
   const GAS_URL = 'https://script.google.com/macros/s/AKfycbwInS7gcBSjj44VAnmizWgPWsOFQHHcG5Cn8wldZg2oFxHEILDSWsGPB3rFfs1meW75/exec';
 
+  let allStaffData = [];
   let equipmentData = [];
   let isProxy = false;
   let hasSigned = false;
@@ -601,18 +613,24 @@
       const json = await res.json();
       if (json.status !== 'success') throw new Error(json.message);
 
-      // 填入人員下拉選單
-      const staffSelect = document.getElementById('staffSelect');
-      staffSelect.innerHTML = '<option value="">-- 請選擇隊員姓名 --</option>';
-      json.staffList.forEach(name => {
+      // 儲存全部人員資料並建立不重複班別選單
+      allStaffData = json.staffList || [];
+      const teamSelect = document.getElementById('teamSelect');
+      teamSelect.innerHTML = '<option value="">-- 全部班別 --</option>';
+
+      const teams = [...new Set(allStaffData.map(s => s.team))];
+      teams.forEach(team => {
         const opt = document.createElement('option');
-        opt.value = name;
-        opt.textContent = name;
-        staffSelect.appendChild(opt);
+        opt.value = team;
+        opt.textContent = team;
+        teamSelect.appendChild(opt);
       });
 
+      // 初始化人員選單
+      filterStaff();
+
       // 填入裝備複選清單（僅顯示品項名稱，不顯示編號）
-      equipmentData = json.itemList;
+      equipmentData = json.itemList || [];
       const itemListEl = document.getElementById('itemList');
       itemListEl.innerHTML = '';
       equipmentData.forEach((item, idx) => {
@@ -635,6 +653,24 @@
     } catch (err) {
       Swal.fire('載入失敗', '無法取得名冊或裝備清單，請確認 GAS 網址與權限設定。\n' + err.message, 'error');
     }
+  }
+
+  // 依班別篩選人員選單
+  function filterStaff() {
+    const selectedTeam = document.getElementById('teamSelect').value;
+    const staffSelect = document.getElementById('staffSelect');
+    staffSelect.innerHTML = '<option value="">-- 請選擇隊員姓名 --</option>';
+
+    const filtered = selectedTeam
+      ? allStaffData.filter(s => s.team === selectedTeam)
+      : allStaffData;
+
+    filtered.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s.name;
+      opt.textContent = s.name;
+      staffSelect.appendChild(opt);
+    });
   }
 
   function toggleItem(idx) {
